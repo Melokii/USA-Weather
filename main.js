@@ -167,6 +167,8 @@ async function load_display_content(content) {
 
     // let daily_forecasts = await get_content(urls.forecast);
 
+    const time_err_placeholder = '0000-00-00T00:00:00'
+
     const city_info = {
         coordinates: content.properties.relativeLocation.geometry.coordinates,
 
@@ -182,19 +184,19 @@ async function load_display_content(content) {
         humidity: current_properties.relativeHumidity.value,
 
         sunlight: {
-            transit_time: new DateNoTimeZone(content.properties.astronomicalData.transit),
+            transit_time: new DateNoTimeZone(content.properties.astronomicalData.transit ?? time_err_placeholder),
 
-            normal_sunrise: new DateNoTimeZone(content.properties.astronomicalData.sunrise),
-            normal_sunset: new DateNoTimeZone(content.properties.astronomicalData.sunset),
+            normal_sunrise: new DateNoTimeZone(content.properties.astronomicalData.sunrise ?? time_err_placeholder),
+            normal_sunset: new DateNoTimeZone(content.properties.astronomicalData.sunset ?? time_err_placeholder),
 
-            civil_twilight_begin: new DateNoTimeZone(content.properties.astronomicalData.civilTwilightBegin),
-            civil_twilight_end: new DateNoTimeZone(content.properties.astronomicalData.civilTwilightEnd),
+            civil_twilight_begin: new DateNoTimeZone(content.properties.astronomicalData.civilTwilightBegin ?? time_err_placeholder),
+            civil_twilight_end: new DateNoTimeZone(content.properties.astronomicalData.civilTwilightEnd ?? time_err_placeholder),
 
-            nautical_twilight_begin: new DateNoTimeZone(content.properties.astronomicalData.nauticalTwilightBegin),
-            nautical_twilight_end: new DateNoTimeZone(content.properties.astronomicalData.nauticalTwilightEnd),
+            nautical_twilight_begin: new DateNoTimeZone(content.properties.astronomicalData.nauticalTwilightBegin ?? time_err_placeholder),
+            nautical_twilight_end: new DateNoTimeZone(content.properties.astronomicalData.nauticalTwilightEnd ?? time_err_placeholder),
 
-            astronomical_twilight_begin: new DateNoTimeZone(content.properties.astronomicalData.astronomicalTwilightBegin),
-            astronomical_twilight_end: new DateNoTimeZone(content.properties.astronomicalData.astronomicalTwilightEnd),
+            astronomical_twilight_begin: new DateNoTimeZone(content.properties.astronomicalData.astronomicalTwilightBegin ?? time_err_placeholder),
+            astronomical_twilight_end: new DateNoTimeZone(content.properties.astronomicalData.astronomicalTwilightEnd ?? time_err_placeholder),
         },
 
         forecast_zone: {
