@@ -8,7 +8,7 @@ async function get_data() {
     let response = await fetch('./usa_cities.json');
     if (!response.ok) return
 
-    let data = response.json()
+    let data = await response.json()
 
     return data
 }
